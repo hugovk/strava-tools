@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Chop out a long paused section of a GPX track
 
@@ -90,9 +89,9 @@ def save_gpx(gpx, filename, dry_run):
 
 
 def split_gpx(filename, max_distance, max2, dry_run):
-    gpx_file = open(filename)
     try:
-        gpx = gpxpy.parse(gpx_file)
+        with open(filename) as gpx_file:
+            gpx = gpxpy.parse(gpx_file)
     except gpxpy.gpx.GPXException as e:
         print(gpx_file)
         cprint(f"Cannot parse {filename}: {e}", "red")

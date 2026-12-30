@@ -1,4 +1,3 @@
-#!/usr/bin/python3
 import argparse
 import csv
 import datetime as dt
@@ -10,12 +9,8 @@ from termcolor import cprint
 
 
 def load_csv(csv_file: str) -> list[dict[str, str]]:
-    data = []
-
-    with open(csv_file) as csv_file:
-        reader = csv.DictReader(csv_file)
-        for row in reader:
-            data.append(row)
+    with open(csv_file) as f:
+        data = list(csv.DictReader(f))
 
     print(len(data), "rows found")
     if len(data) == 0:

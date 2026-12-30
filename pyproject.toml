@@ -1,5 +1,13 @@
-[tool.black]
-target_version = ["py36"]
-
-[tool.isort]
-profile = "black"
+[tool.ruff]
+target-version = "py311"
+fix = true
+lint.extend-select = [
+  "E",   # pycodestyle errors
+  "F",   # pyflakes
+  "I",   # isort
+  "ISC", # flake8-implicit-str-concat
+  "PGH", # pygrep-hooks
+  "UP",  # pyupgrade
+  "W",   # pycodestyle warnings
+  "YTT", # flake8-2020
+]

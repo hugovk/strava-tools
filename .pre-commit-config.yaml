@@ -1,47 +1,49 @@
+priorities:
+  fix: 0
+  fix-py: 10
+  fix-eol: 20
+  fix-whitespace: 30
+  check: 40
+
 repos:
-  - repo: https://github.com/asottile/pyupgrade
-    rev: v3.22.0
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
     hooks:
-      - id: pyupgrade
-        args: ["--py311-plus"]
+      - id: ruff-check
+        args: [--exit-non-zero-on-fix]
+        priority: fix
 
   - repo: https://github.com/psf/black-pre-commit-mirror
     rev: 26.12.0
     hooks:
       - id: black
         args: ["--target-version", "py311"]
-
-  - repo: https://github.com/PyCQA/isort
-    rev: 10.0.0b4
-    hooks:
-      - id: isort
-
-  - repo: https://github.com/PyCQA/flake8
-    rev: 7.5.0
-    hooks:
-      - id: flake8
-        additional_dependencies: [flake8-2020, flake8-implicit-str-concat]
-
-  - repo: https://github.com/pre-commit/pygrep-hooks
-    rev: v1.10.0
-    hooks:
-      - id: python-check-blanket-noqa
+        priority: fix-py
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
       - id: check-case-conflict
+        priority: check
       - id: check-merge-conflict
+        priority: check
       - id: check-toml
+        priority: check
       - id: check-yaml
+        priority: check
       - id: debug-statements
+        priority: check
       - id: end-of-file-fixer
+        priority: fix-eol
       - id: trailing-whitespace
+        priority: fix-whitespace
 
   - repo: meta
     hooks:
       - id: check-hooks-apply
+        priority: check
       - id: check-useless-excludes
+        priority: check
 
 ci:
   autoupdate_schedule: quarterly

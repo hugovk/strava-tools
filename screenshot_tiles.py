@@ -1,4 +1,3 @@
-#!/usr/bin/python3
 """
 Make a screenshot of the map after new set of tiles have been collected.
 
@@ -50,7 +49,7 @@ import csv
 import os
 import sys
 import time
-from pprint import pprint  # noqa: F401
+from pprint import pprint
 
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -60,12 +59,8 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 
 def load_csv(csv_file):
-    data = []
-
-    with open(csv_file) as csv_file:
-        reader = csv.DictReader(csv_file)
-        for row in reader:
-            data.append(row)
+    with open(csv_file) as f:
+        data = list(csv.DictReader(f))
 
     print(len(data), "rows found")
     if len(data) == 0:
@@ -236,7 +231,7 @@ if __name__ == "__main__":
             dates.add(date)
 
     # Convert set to sorted list
-    dates = sorted(list(dates), reverse=True)
+    dates = sorted(dates, reverse=True)
     # dates.append("20200404")  # TEMP the day before first intentional tile collecting
     pprint(dates)
 

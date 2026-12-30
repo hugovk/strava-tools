@@ -1,4 +1,3 @@
-#!/usr/bin/python3
 """
 The Strava bulk export includes the original files, which may be FIT files.
 These are difficult to convert to GPX files.
@@ -52,9 +51,7 @@ if __name__ == "__main__":
             url = "https://www.strava.com/activities/{}/export_gpx".format(
                 activity["id"]
             )
-            cmd = "wget --no-clobber --load-cookies cookies.txt {} -O {}".format(
-                url, outfile
-            )
+            cmd = f"wget --no-clobber --load-cookies cookies.txt {url} -O {outfile}"
             print(cmd)
 
             if not args.dry_run:
