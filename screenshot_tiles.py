@@ -43,6 +43,7 @@ Or for longer delay at end of loop, prefix last screenshot with 'last-':
 convert -delay 30 screenshots/202*.png -delay 100 screenshots/last-*.png \
     -loop 0 screenshots/anim.gif
 """
+
 import argparse
 import calendar
 import csv

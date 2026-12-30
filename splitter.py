@@ -10,6 +10,7 @@ Still saves each file in a single file, but puts each split segment in a new <tr
 * Split files are saved in a split directory
 * Original files aren't changed
 """
+
 import argparse
 import copy
 import glob
