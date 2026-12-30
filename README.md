@@ -8,18 +8,16 @@ Command-line scripts to do things with Strava.
 
 ## Exported data
 
-You can [export an archive of your account](https://support.strava.com/hc/en-us/articles/216918437-Exporting-your-Data-and-Bulk-Export#Bulk)
-including your activities in their
-original file format (eg. GPX or FIT format, some gzipped, some not) and
+You can export an archive of your account including your activities in their
+original file format (for example, GPX or FIT format, some gzipped, some not) and
 named like `971607640.gpx`, `83514080.gpx.gz` and `1243401459.fit.gz`.
-(The [Strava support page](https://support.strava.com/hc/en-us/articles/216918437-Exporting-your-Data-and-Bulk-Export#Bulk)
-talks of deleting accounts when exporting, but you don't need to delete
-anything!)
+(The Strava support page talks of deleting accounts when exporting,
+but you don't need to delete anything!)
 
 Here are some tools and notes to have them in a similar format.
 
-First request an archive from your account following [this guide](https://support.strava.com/hc/en-us/articles/216918437-Exporting-your-Data-and-Bulk-Export#Bulk)
-and wait for the email. Unzip export_xxxxxxx.zip and move the
+First request an archive from your account following [this guide](https://support.strava.com/en-us/articles/15401919-how-do-i-export-my-strava-data#h_8a5eb530f1)
+and wait for the email. Unzip `export_xxxxxxx.zip` and move the
 `activities` directory and `activities.csv` to the current dir.
 
 ### Rename and unzip files
